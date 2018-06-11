@@ -37,6 +37,8 @@ This approach will also allow us to overcome limitation on structs that are pass
 
 Here is [the example](https://github.com/nadavwr/scala-native-sbt-jni-example) of how to build C code as part of a Scala Native project. It requires [sbt-jni](https://github.com/jodersky/sbt-jni) plugin.
 
+Below is the scheme of whole process:
+![](https://github.com/kornilova-l/scala-native-bindgen/blob/master/images/bindgen-scheme.png)
 ### Structs that are passed by value
 Scala native does not support passing structs by value, but it is possible to generate C code that will do this.
 
