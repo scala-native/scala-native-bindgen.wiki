@@ -26,8 +26,21 @@ Library may depend on other libraries. One way of supporting such cases is to ge
 
 Clearly there should be a way to reuse already generated bindings.
 
-One library may use typedefs, structs, unions and enums of other library.
+The list of possible members that may be used by other library:
+* typedefs
+* structs
+* unions
+* enums
+
 There is an issue related to it: these members may have names that are different from names in a header.
+And it might be difficult (or sometimes impossible) to match members from Scala file with corresponding members in a header.
+
+There are two ways to fix that:
+* There should be only one consistent way of translating name from C to Scala. For example: `struct MyStruct` -> `struct_MyStruct`.
+  This will disallow renaming members according to Scala naming conventions.
+  Also it may be impossible to reuse binding that were implemented by human or other bindgen. 
+* There should be a way to say to bindgen how bindings should be matched with header file members.
+  This variant is more flexible but it requires additional work from developers therefore they may tend not to reuse existing bindings.
 
 ### Support for defines
 Scala Native does not support binding for defines. There are two ways of solving this issue.
