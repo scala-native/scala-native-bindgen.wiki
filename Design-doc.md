@@ -7,12 +7,12 @@ Contents:
 [Scala Native](http://www.scala-native.org/en/latest/) provides bindings for several [C](http://www.scala-native.org/en/latest/lib/libc.html) and [POSIX](http://www.scala-native.org/en/latest/lib/posixlib.html) APIs out of the box. To help complete and maintain [the list](https://github.com/scala-native/scala-native/issues/104) of supported APIs as well as seamlessly use 3rd party native libraries support for automatically generating bindings is needed. The goal is to create a Scala Native program that parses C header files using [LibTooling](https://clang.llvm.org/docs/LibTooling.html) and generates a Scala Native API as well as an sbt plugin to use the binding generator in a project.
 
 ## Rationale
-It would require a lot of time to implement bindings manually, especially if there are dependencies on many other libraries. To make this process automatic binding generator should be implemented.
+It would require a lot of time to implement bindings manually, especially if there are dependencies on other libraries. To make this process automatic binding generator should be implemented.
 
 Also binding generator may provide lots of helpful methods that make usage of Scala Native API easier.
 
 ## Specification
-Scala Native has multiple limitations that should be addressed for bindgen development. For example, it is not possible to pass a struct by value.
+Scala Native has multiple limitations that should be addressed. For example, it is not possible to pass a struct by value.
 
 Also it is important to decide how to handle platform specific members and what to do about differences between platforms. Windows is not fully supported in Scala Native, but there are use cases and bindgen may also be used for Windows [scala-native/scala-native#691](https://github.com/scala-native/scala-native/pull/691)
 
@@ -25,6 +25,9 @@ Also it should provide a way to generate bindings for a specific platform. Proba
 Library may depend on other libraries. One way of supporting such cases is to generate a Scala file that will contain bindings for all used libraries. But there will be an issues when a project has more complex dependencies.
 
 Clearly there should be a way to reuse already generated bindings.
+
+One library may use typedefs, structs, unions and enums of other library.
+There is an issue related to it: these members may have names that are different from names in a header.
 
 ### Support for defines
 Scala Native does not support binding for defines. There are two ways of solving this issue.
@@ -70,3 +73,11 @@ And following Scala bindings:
 There should be an easy way to generate bindings and use them in a project.
 
 Currently I do not know if it is possible to compile a standalone executable without the dependency on LLVM (see [#46](https://github.com/kornilova-l/scala-native-bindgen/pull/46)). Even if it is not possible, it should not be a problem because LLVM is required by Scala Native so it is likely installed on a user machine.
+
+It is a good idea to implement an sbt plugin that will take a path to a header file, path to output directory and optional parameters such as:
+* list of existing bindings
+* package name of resulting scala file
+* prefixes of members that will be excluded
+* additional arguments to the compiler command line
+
+The plugin also may wrap [sbt-jni](https://github.com/jodersky/sbt-jni) plugin, so there will be a task to compile generated C code to a library.
