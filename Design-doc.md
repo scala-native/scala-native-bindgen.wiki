@@ -19,10 +19,25 @@ Also it is important to decide how to handle platform specific members and what 
 ### Platform specific members
 Bindgen should provide a way to filter platform specific members.
 
+Also it should provide a way to generate bindings for a specific platform. Probably that can be done by passing certain defines.
+
 ### Integration of multiple bindings for different libraries
+Libraries depend on each other. One way of supporting such cases is to generate a Scala file that will contain bindings for all used libraries. But there will be issues when a project has more complex dependencies.
+
+Clearly there should be a way to reuse already generated bindings.
 
 ### Support for defines
+Scala Native does not support binding for defines. There are two ways of solving this issue.
 
-### Scala Native limitations
+First way is to bind actual value of a define which is known at compile time.
+But it is unclear what to do if there is a complex chain of defines that may also contain private or platform specific members.
+
+The second way is to generate C code that will return the value of define.  
+This approach will also allow us to overcome limitation on structs that are passed by value if bindgen generates corresponding C code.
+
+What is the way of providing C sources to Scala Native rather than compiling them and installing the library?
+
+### Structs that are passed by value
+
 
 ### Tooling
