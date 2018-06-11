@@ -22,7 +22,7 @@ Bindgen should provide a way to filter platform specific members.
 Also it should provide a way to generate bindings for a specific platform. Probably that can be done by passing certain defines.
 
 ### Integration of multiple bindings for different libraries
-Libraries depend on each other. One way of supporting such cases is to generate a Scala file that will contain bindings for all used libraries. But there will be issues when a project has more complex dependencies.
+Library may depend on other libraries. One way of supporting such cases is to generate a Scala file that will contain bindings for all used libraries. But there will be an issues when a project has more complex dependencies.
 
 Clearly there should be a way to reuse already generated bindings.
 
