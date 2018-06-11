@@ -35,9 +35,36 @@ But it is unclear what to do if there is a complex chain of defines that may als
 The second way is to generate C code that will return the value of define.  
 This approach will also allow us to overcome limitation on structs that are passed by value if bindgen generates corresponding C code.
 
-What is the way of providing C sources to Scala Native rather than compiling them and installing the library?
+Here is [the example](https://github.com/nadavwr/scala-native-sbt-jni-example) of how to build C code as part of a Scala Native project. It requires [sbt-jni](https://github.com/jodersky/sbt-jni) plugin.
 
 ### Structs that are passed by value
+Scala native does not support passing structs by value, but it is possible to generate C code that will do this.
 
+Consider the example:
+```c
+struct MyStruct {
+    int a;
+};
+
+void handleStruct(struct MyStruct myStruct);
+```
+Bindgen will generate following C code that converts pointer to value and calls `handleStruct` function:
+```c
+void scalanative_handleStruct(struct MyStruct *myStruct) {
+    handleStruct(*myStruct);
+}
+```
+And following Scala bindings:
+```scala
+...
+  type struct_MyStruct = native.CStruct1[native.CInt]
+
+  @native.link("scalanative_handleStruct")
+  def handleStruct(myStruct: native.Ptr[struct_MyStruct]): Unit = native.extern
+...
+```
 
 ### Tooling
+There should be an easy way to generate bindings and use them in a project.
+
+Currently I do not know if it is possible to compile a standalone executable without the dependency on LLVM (see [#46](https://github.com/kornilova-l/scala-native-bindgen/pull/46)). Even if it is not possible, it should not be a problem because LLVM is required by Scala Native so it is likely installed on a user machine.
