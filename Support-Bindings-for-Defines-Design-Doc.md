@@ -44,12 +44,17 @@ object myheader {
 We also may obtain the original value of a `define` and generate direct binding for it but it is not always possible because some values are platform specific.
 ### Generating the code
 
-One of the problems is that a type of a `#define` is not known at preprocessor time.
+One of the problems is that value type of a `#define` is not known at preprocessor time.
 We can obtain only tokens.  
 Examples:
 * `#define MY_NUMBER 42.24` has `numeric_constant` token.
-* `#define lang_init() c_init()` has `identifier l_paren r_paren` tokens.
-* value also may be meaningless without the context `#define SOME_DEFINE HELLO` (`identifier` token).
+* value also may be meaningless without the context `#define SOME_DEFINE myVariable` (`identifier` token).
+
+Some of the defines might not be aliases for objects or constants but simply templates for a code that is meaningful only inside a C function:
+* Function-like macros: `#define min(X, Y)  ((X) < (Y) ? (X) : (Y))`.
+* Object-like macros: `#define p print("Hello, World!")` has `identifier l_paren r_paren` tokens.
+
+These defines sometimes might be converted to Scala functions, but it will require translating C AST tree to Scala AST tree which is not a trivial task therefore such defines will be ignored by bindgen
 
 #### Symbol Type
 * For data pointers it is possible to use `void *`.
