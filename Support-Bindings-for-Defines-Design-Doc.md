@@ -58,6 +58,16 @@ These defines sometimes might be converted to Scala functions, but it will requi
 
 #### Symbol Type
 * Literal values might be converted directly to Scala code (similar to enums)
+    ```c
+    #define MY_NUMBER 42
+    ```
+    ```scala
+    @native.extern
+    object myheader {
+      val MY_NUMBER = 42
+      // ...
+    }
+    ```
 * For data pointers it is possible to use `void *`.
 * For function pointers and data types real type should be used.
 
