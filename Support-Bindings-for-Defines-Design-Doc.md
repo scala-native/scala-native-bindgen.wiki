@@ -57,6 +57,7 @@ Some of the defines might not be aliases for objects or constants but simply tem
 These defines sometimes might be converted to Scala functions, but it will require translating C AST tree to Scala AST tree which is not a trivial task therefore such defines will be ignored by bindgen
 
 #### Symbol Type
+* Literal values might be converted directly to Scala code (similar to enums)
 * For data pointers it is possible to use `void *`.
 * For function pointers and data types real type should be used.
 
