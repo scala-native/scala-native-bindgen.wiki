@@ -52,7 +52,7 @@ Examples:
 
 Some of the defines might not be aliases for objects or constants but simply templates for a code that is meaningful only inside a C function:
 * Function-like macros: `#define min(X, Y)  ((X) < (Y) ? (X) : (Y))`.
-* Object-like macros: `#define p print("Hello, World!")` has `identifier l_paren r_paren` tokens.
+* Object-like macros: `#define p print("Hello, World!")`.
 
 These defines sometimes might be converted to Scala functions, but it will require translating C AST tree to Scala AST tree which is not a trivial task therefore such defines will be ignored by bindgen
 
