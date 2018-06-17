@@ -40,6 +40,22 @@ object myheader {
   // ...
 }
 ```
+
+We also may obtain the original value of a `define` and generate direct binding for it but it is not always possible because some values are platform specific.
 ### Generating the code
+
+One of the problems is that a type of a `#define` is not known at preprocessor time.
+We can obtain only tokens.  
+Examples:
+* `#define MY_NUMBER 42.24` has `numeric_constant` token.
+* `#define lang_init() c_init()` has `identifier l_paren r_paren` tokens.
+* value also may be meaningless without the context `#define SOME_DEFINE HELLO` (`identifier` token).
+
+#### Symbol Type
+* For data pointers it is possible to use `void *`.
+* For function pointers and data types real type should be used.
+
+At preprocessor time we may only get types of tokens.
+One possible solution for this problem is to save literal representation of the define and obtain a type of it after construction of AST tree.
 
 ### Compiling
