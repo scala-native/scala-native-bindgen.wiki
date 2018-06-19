@@ -74,4 +74,17 @@ These defines sometimes might be converted to Scala functions, but it will requi
 At preprocessor time we may only get types of tokens.
 One possible solution for this problem is to save literal representation of the define and obtain a type of it after construction of AST tree.
 
+### Supported cases
+* Numbers
+    ```c
+    #define INT 42
+    #define NEG_INT -42
+    #define FLOAT 0.42
+    ````
+* Variables
+    ```c
+    extern FILE *__stdinp;
+    // ...
+    #define stdin   __stdinp
+    ```
 ### Compiling
