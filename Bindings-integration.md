@@ -155,7 +155,7 @@ For example:
 
 ### Usage
 
-A programmer runs bindgen with specified config file.
+A programmer runs bindgen with specified config file. The config file should contain information about library that is parsed (in case if the lib has headers that include other headers of the lib).
 
 Bindgen checks if an imported type is located in one of the headers from config file, if so it does not generate type alias.
 
