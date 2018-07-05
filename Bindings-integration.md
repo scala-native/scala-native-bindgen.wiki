@@ -11,9 +11,8 @@ There should be a way to reuse already generated types.
 * There should be a convenient way for a programmer to specify what bindings will be reused.
 * Types do not have annotations that help to map C types to binding types and
     there is no naming rule so name may be any.
-* A library may have multiple header files, so there should be a way to specify which header
-    file belongs to which library.  
-    It is not clear if bindgen should generate one object for whole library or separate object for each header.  
+* A library may have multiple header files.
+    There might be only one Scala object for all headers or separate object for each header.
 
 ## Thoughts
 ### One Scala file for each header file
