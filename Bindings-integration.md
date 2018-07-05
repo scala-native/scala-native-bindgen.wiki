@@ -67,7 +67,11 @@ But this format might be inconvenient if it contains lots of entries, so we may 
 }
 ```
 
-Library entry contains list of headers and default library package (the package may be overridden in header entry).
+A library entry contains:
+ * list of headers
+ * (optional) default library package (the package may be overridden in header entry).
+ * (optional) default Scala object name. It is useful if all bindings are located in one Scala object
+    (it also may be overridden in header entry)
 
 Header entry may be of two types:
  * string  
