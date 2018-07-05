@@ -87,4 +87,15 @@ Header entry may be of two types:
  * object  
     `header` property is mandatory, `name` and `package` properties may override default values
 
+But this format may be too complicated for out needs.
+
+### Usage
+
+A programmer runs bindgen with specified config file.
+
+Bindgen checks if an imported type is located in one of the headers from config file, if so it does not generate type alias.
+
+There also might be a strict mode in which bindgen stops if it find external type from unknown header.
+This will help to make sure that bindings does not contain any extra declarations.
+
  [scala.scalanative.native]: https://github.com/scala-native/scala-native/tree/b9733553f2a84cbb145702829bbf3d13c15ec3b9/nativelib/src/main/scala/scala/scalanative/native
