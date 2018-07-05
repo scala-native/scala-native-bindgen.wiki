@@ -36,19 +36,55 @@ I suggest generating separate file for each header.
 
 It would be good if all headers of a library are located in one package, but it may not always be the case and bindgen should provide a way to specify package for each header file.
 
-### Config file format
+### How to match headers
 I suppose we may assume that include directives with angle brackets are unique.  
 Situation when bindings object reuses types from two different header files with the same name is not possible because compiler cannot distinguish between identical includes and therefor such header will be invalid.
 
 So config file should contain header names in the same form as if they are used in include directive `#include <...>`.
 
-The question is whether we can check if a parsed `LiteralSupport.h` header is `clang/Lex/LiteralSupport.h` or it belongs to other library. Note that directive that included this header may have relative path `#include "../LiteralSupport.h"`. 
+The question is whether we can check if a parsed `LiteralSupport.h` header is `clang/Lex/LiteralSupport.h` or it belongs to other library. Note that directive that included this header may have relative path `#include "../LiteralSupport.h"`.
 
-Config file should contain list of libraries for which bindings already exist.  
-Each library should contain fully qualified name of Scala object that contains bindings and list of header files that belong to this library.
+### Config file format
+
+Assuming the above thoughts it is okay if a config file contains mapping from header files to scala objects:
+```
+complex.h=scala.scalanative.native.complex
+ctype.h=scala.scalanative.native.ctype
+clang/Frontend/CompilerInstance.h=org.scalanative.bindings.clang.frontend.CompilerInstance
+```
+But this format might be inconvenient if it contains lots of entries, so we may use more complex format that contains excessive information about library name:
 ```json
 {
-
+  "bzip2": {
+    "package": "org.scalanative.bindings.bzip2",
+    "headers": [
+      "bzlib.h"
+    ]
+  },
+  "libc": {
+    "package": "scala.scalanative.native",
+    "headers": [
+      "math.h",
+      "stdio.h",
+      {
+        "header": "stdlib.h",
+        "name": "otherName"
+      },
+      {
+        "header": "string.h",
+        "package": "other.package"
+      }
+    ]
+  }
 }
 ```
+
+Library entry contains list of headers and default library package (the package may be overridden in header entry).
+
+Header entry may be of two types:
+ * string  
+    Package name is set to library default package and Scala object name is set to header name
+ * object  
+    `header` property is mandatory, `name` and `package` properties may override default values
+
  [scala.scalanative.native]: https://github.com/scala-native/scala-native/tree/b9733553f2a84cbb145702829bbf3d13c15ec3b9/nativelib/src/main/scala/scala/scalanative/native
