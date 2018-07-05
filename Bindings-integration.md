@@ -9,24 +9,13 @@ There should be a way to reuse already generated types.
 
 ## Issues
 * There should be a convenient way for a programmer to specify what bindings will be reused.
-* Types do not have annotations that help to map C types to binding types.  
-    Consider for following struct:
-    ```c
-    struct point {
-        int x;
-        int y;
-    };
-    ```
-    Bindgen will generate type with name `struct_point`:
-    ```scala
-    type struct_point = native.CStruct2[native.CInt, native.CInt]
-    ```
-    But there is no naming rule and name may be any.
+* Types do not have annotations that help to map C types to binding types and
+    there is no naming rule so name may be any.
 * A library may have multiple header files, so there should be a way to specify which header
     file belongs to which library.  
     It is not clear if bindgen should generate one object for whole library or separate object for each header.  
 
-## Decisions
+## Thoughts
 ### One Scala file for each header file
 Some libraries may contain lots of headers and it will be not convenient to have only one scala object for all of them.  
 For example, Scala Native has separate file for each header from libc (see [scala.scalanative.native] package).  
@@ -89,6 +78,62 @@ Header entry may be of two types:
 
 But this format may be too complicated for out needs.
 
+### Headers that are not entry points
+
+Some declarations may be located in headers that are not "entry points" of a library.
+
+For example, `FILE` is located in `FILE.h` but it "belongs" to `stdio.h`.
+So if bindgen uses scheme described above then it will define `FILE` as a foreign declaration and will **not** import it from `scala.scalanative.native.stdio`.
+
+One way to fix it is to add all headers to config file:
+```
+stdio.h=scala.scalanative.native.stdio
+FILE.h=scala.scalanative.native.stdio
+```
+or
+```json
+{
+  "libc": {
+    "package": "scala.scalanative.native",
+    "headers": [
+      {
+        "headers": ["stdio.h", "FILE.h"],
+        "name": "stdio"
+      }
+    ]
+  }
+}
+```
+
+### How to match type names
+
+Scala type names may not match names from C headers.
+
+Consider the following struct:
+```c
+struct point {
+    int x;
+    int y;
+};
+```
+Bindgen will generate type with name `struct_point`:
+```scala
+type struct_point = native.CStruct2[native.CInt, native.CInt]
+```
+Existing bindings may have different way of naming Scala objects.
+
+One solution is to assume that existing bindings follow the same rules:
+ * `struct point` -> `struct_point`
+ * `enum DAY` -> `enum_DAY`
+ * `union meta` -> `union_meta`
+ * other names remain the same
+
+If some names do not match then a programmer may edit generated bindings manually.
+
+Other solution is to provide a way to specify names mapping.
+For example:
+
+
 ### Usage
 
 A programmer runs bindgen with specified config file.
@@ -97,5 +142,7 @@ Bindgen checks if an imported type is located in one of the headers from config 
 
 There also might be a strict mode in which bindgen stops if it find external type from unknown header.
 This will help to make sure that bindings does not contain any extra declarations.
+
+I suggest also generating log info that will describe which declarations were generated and which of them are imported from other bindings (similar to current 'location' bindgen option, I am not sure if it works now).
 
  [scala.scalanative.native]: https://github.com/scala-native/scala-native/tree/b9733553f2a84cbb145702829bbf3d13c15ec3b9/nativelib/src/main/scala/scala/scalanative/native
