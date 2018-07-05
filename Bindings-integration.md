@@ -132,7 +132,23 @@ If some names do not match then a programmer may edit generated bindings manuall
 
 Other solution is to provide a way to specify names mapping.
 For example:
-
+```json
+{
+  "libc": {
+    "package": "scala.scalanative.native",
+    "headers": [
+      {
+        "headers": ["stdio.h", "FILE.h"],
+        "name": "stdio",
+        "declarations": {
+          "FILE": "File",
+          "ssize_t": "ssizeT"
+        }
+      }
+    ]
+  }
+}
+```
 
 ### Usage
 
