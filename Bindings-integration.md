@@ -26,7 +26,7 @@ It would be good if all headers of a library are located in one package, but it 
 
 ### How to match headers
 I suppose we may assume that include directives with angle brackets are unique.  
-Situation when bindings object reuses types from two different header files with the same name is not possible because compiler cannot distinguish between identical includes and therefor such header will be invalid.
+Situation when bindings object reuses types from two different header files with the same name is not possible because compiler cannot distinguish between identical includes and therefore such header will be invalid.
 
 So config file should contain header names in the same form as if they are used in include directive `#include <...>`.
 
